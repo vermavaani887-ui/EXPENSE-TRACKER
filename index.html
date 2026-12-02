@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>SpendWise 💜</h1>
+            <p>Manage your money, manage your future.</p>
+        </div>
+        <button id="themeBtn">🌙</button>
+    </header>
+
+    <section class="summary">
+        <div class="card balance">
+            <p>Current Balance</p>
+            <h2 id="balance">₹0.00</h2>
+            <span>Available balance</span>
+        </div>
+
+        <div class="card income">
+            <p>Total Income</p>
+            <h2 id="income">₹0.00</h2>
+            <span>Money received</span>
+        </div>
+
+        <div class="card expense">
+            <p>Total Expenses</p>
+            <h2 id="expense">₹0.00</h2>
+            <span>Money spent</span>
+        </div>
+    </section>
+
+    <main>
+        <section class="form-card">
+            <h2>➕ Add Transaction</h2>
+
+            <form id="transactionForm">
+
+                <label>Transaction Title</label>
+                <input type="text" id="title"
+                    placeholder="e.g. Shopping" maxlength="70" required>
+
+                <label>Amount (₹)</label>
+                <input type="number" id="amount"
+                    placeholder="Enter amount" min="0.01"
+                    step="0.01" required>
+
+                <label>Transaction Type</label>
+                <select id="type">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label>Category</label>
+                <select id="category">
+                    <option value="Food">🍔 Food</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Travel">🚗 Travel</option>
+                    <option value="Education">📚 Education</option>
+                    <option value="Bills">💡 Bills</option>
+                    <option value="Salary">💰 Salary</option>
+                    <option value="Other">📌 Other</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit" id="submitBtn">
+                    Add Transaction
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Cancel Edit
+                </button>
+
+                <p id="error" class="error"></p>
+            </form>
+        </section>
+
+        <section class="history-card">
+            <div class="history-heading">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>Track where your money goes.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input type="search" id="search"
+                    placeholder="🔍 Search transactions...">
+
+                <select id="filterCategory">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div id="transactions"></div>
+        </section>
+    </main>
+
+    <footer>
+        Made with 💜 | SpendWise Expense Tracker
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
